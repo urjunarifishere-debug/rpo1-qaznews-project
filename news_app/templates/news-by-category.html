@@ -1,0 +1,36 @@
+{% extends 'base.html' %}
+
+{% block title %}{{ category.name }} news{% endblock %}
+
+{% block content %}
+<section class="news-block">
+    <div class="container-fluid">
+        <div class="news-block__content">
+            <h3>{{ category.name }} news</h3>
+            {% for post in posts %}
+            <div class="news-block__card">
+                <img src="{{ post.image_url }}" alt="{{post.title}}" class="news-block__img">
+                <div class="news-block__info">
+                    <h3>{{ post.title|truncatewords:7}}</h3>
+                    <span>{{ post.created_at|date:"d.m.y"}}</span>
+                    <a href="{% url 'news_by_category' pk=post.category.pk %}">#{{ post.category.name }}</a>
+                    <p>{{ post.description|truncatewords:20}}</p>
+                    <a href="{% url 'read_news_page' pk=post.pk %}">READ</a>
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+
+        <div class="news-block_adv">
+            <h3>Advertising</h3>
+            <div class="news-adv__card">
+                {% for adv in advs %}
+                <img src="{{ adv.image_url }}" alt="Advertisement" class="news-adv__img" style="margin-bottom: 15px;">
+                {% empty %}
+                <p>No advertisements available</p>
+                {% endfor %}
+            </div>
+        </div>
+    </div>
+</section>
+{% endblock %}

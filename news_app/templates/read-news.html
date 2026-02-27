@@ -1,0 +1,44 @@
+{% extends 'base.html' %}
+
+{% block title %}{{ post.title }}{% endblock %}
+
+{% block content %}
+<section class="news-block">
+    <div class="container-fluid">
+        <div class="news-block__content">
+            <h3 class="mb-10">{{ post.title }}</h3>
+            <p class="mb-15">{{ post.created_at|date:"d.m.y"}}</p>
+            <img src="{{ post.image_url }}" alt="{{ post.title }}" class="rounded-full-img">
+            <p class="mb-15">{{ post.description }}</p>
+            <a href="{% url 'news_by_category' pk=post.category.pk %}">#{{ post.category.name }}</a>
+
+            {% if related_posts %}
+            <div style="margin-top: 40px;">
+                <h3>Similar news</h3>
+                <div style="display: grid; grid-template-columns: repeat(2, 1fr); gap: 20px;">
+                    {% for related in related_posts %}
+                    <div style="background: var(--secondary); border-radius: 15px; padding: 15px;">
+                        <img src="{{ related.image_url }}" alt="{{ related.title }}"
+                             style="width: 100%; height: 150px; object-fit: cover; border-radius: 10px; margin-bottom: 10px;">
+                        <h4>{{ related.title|truncatewords:5 }}</h4>
+                        <a href="{% url 'read_news_page' pk=related.pk %}">Read</a>
+                    </div>
+                    {% endfor %}
+                </div>
+            </div>
+            {% endif %}
+        </div>
+
+        <div class="news-block_adv">
+            <h3>Advertising</h3>
+            <div class="news-adv__card">
+                {% for adv in advs %}
+                <img src="{{ adv.image_url }}" alt="Advertisement" class="news-adv__img" style="margin-bottom: 15px;">
+                {% empty %}
+                <p>No advertisements available</p>
+                {% endfor %}
+            </div>
+        </div>
+    </div>
+</section>
+{% endblock %}
